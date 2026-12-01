@@ -19,6 +19,28 @@ pedidos, y un administrador pueda gestionar productos y pedidos desde un panel.
 * **Seguridad y Autenticación:** JSON Web Tokens (JWT) y `bcryptjs`
 * **Frontend:** React, Vite, CSS3
 
+## Estructura del Proyecto
+
+```text
+proyecto-final/
+├── backend/
+│   ├── controllers/
+│   ├── middlewares/
+│   ├── models/
+│   ├── routes/
+│   ├── uploads/
+│   ├── app.js
+│   ├── package.json
+│   └── package-lock.json
+├── frontend/
+│   ├── public/
+│   ├── src/
+│   └── index.html
+│   ├── package.json
+│   └── package-lock.json
+└── README.md
+```
+
 ## Instalación y Ejecución Local
 
 1. **Clonar el repositorio:**

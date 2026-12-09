@@ -11,15 +11,15 @@ const productos = [ // Bloque de creacion de los productos
         precio: 850,
         categoria: 'accesorios',
         stock: 20,
-        imagen: 'uploads/mouse.jpg'
+        imagen: './uploads/seed-images/mouse.jpg'
     },
     {
-        nombre: 'Teclado mecánico',
-        descripcion: 'Teclado compacto con retroiluminación RGB',
+        nombre: 'Teclado mecánico Razer Huntsman Mini',
+        descripcion: 'Teclado compacto con retroiluminación RGB (Overprice btw)',
         precio: 2450,
         categoria: 'accesorios',
         stock: 15,
-        imagen: 'uploads/teclado-mecanico.jpg'
+        imagen: './uploads/seed-images/teclado-mecanico.jpg'
     },
     {
         nombre: 'Audífonos Bluetooth',
@@ -27,7 +27,7 @@ const productos = [ // Bloque de creacion de los productos
         precio: 1800,
         categoria: 'audio',
         stock: 12,
-        imagen: 'uploads/audifonos-bluetooth.jpg'
+        imagen: './uploads/seed-images/audifonos-bluetooth.jpg'
     },
     {
         nombre: 'Webcam Full HD',
@@ -35,7 +35,7 @@ const productos = [ // Bloque de creacion de los productos
         precio: 1650,
         categoria: 'accesorios',
         stock: 8,
-        imagen: 'uploads/webcam-full-hd.jpg'
+        imagen: './uploads/seed-images/webcam-full-hd.jpg'
     },
     {
         nombre: 'Bocina portátil',
@@ -43,7 +43,7 @@ const productos = [ // Bloque de creacion de los productos
         precio: 2100,
         categoria: 'audio',
         stock: 10,
-        imagen: 'uploads/bocina-portatil.jpg'
+        imagen: './uploads/seed-images/bocina-portatil.jpg'
     },
     {
         nombre: 'Memoria USB de 64 GB',
@@ -51,7 +51,7 @@ const productos = [ // Bloque de creacion de los productos
         precio: 650,
         categoria: 'almacenamiento',
         stock: 25,
-        imagen: 'uploads/memoria-usb-64gb.jpg'
+        imagen: './uploads/seed-images/memoria-usb-64gb.jpg'
     }
 ]
 

@@ -53,7 +53,7 @@ const login = async (req, res) => {
 
         res.json({ // En caso de que si, retornamos todo menos password.
             mensaje: "Sesion iniciada correctamente.",
-            usuario: {id: usuario._id, nombre: usuario.nombre, email: usuario.email},
+            usuario: {id: usuario._id, nombre: usuario.nombre, email: usuario.email, rol: usuario.rol},
             token: generarToken(usuario._id)
         })
 

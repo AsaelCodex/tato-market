@@ -35,6 +35,10 @@ const verificarToken = async (req, res, next) => {
     }
 }
 
+//const esAdmin = async (req, res, next) => {
+
+// }
+
 module.exports = {
     verificarToken
 }

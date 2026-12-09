@@ -69,15 +69,15 @@ const sembrar = async () => {
         await Usuario.create({
             nombre: 'Administrador',
             email: 'admin@tato.com',
-            password: await bcrypt.hash('admin123', 10),
+            password: 'admin123',
             rol: 'admin'
         })
         
         await Usuario.create({
             nombre: 'ClientePrueba',
             email: 'cliente@tato.com',
-            password: await bcrypt.hash('cliente123', 10),
-            rol: 'admin'
+            password: 'cliente123',
+            rol: 'cliente'
         })
 
         console.log('Datos de prueba creados')

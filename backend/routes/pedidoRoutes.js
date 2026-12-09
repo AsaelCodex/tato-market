@@ -7,7 +7,7 @@ const {
   actualizarEstadoPedido
 } = require('../controllers/pedidoController');
 
-const { verificarToken, esAdmin } = require('../middlewares/authMiddleware');
+const { verificarToken, esAdmin } = require('../middlewares/auth');
 
 router.post('/', verificarToken, crearPedido);
 router.get('/mis-pedidos', verificarToken, obtenerMisPedidos);

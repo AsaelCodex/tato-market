@@ -15,7 +15,7 @@ const productosRoutes = require('./routes/productoRoute')
 app.use(express.json())
 app.use('/auth', require('./routes/authRoutes'))
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')))
-app.use('/productos', productosRoutes)
+app.use('/productos', require('./routes/productoRoute'))
 
 app.use('/productos', productosRoutes)
 

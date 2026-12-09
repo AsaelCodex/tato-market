@@ -15,9 +15,8 @@ const productosRoutes = require('./routes/productoRoute')
 app.use(express.json())
 app.use('/auth', require('./routes/authRoutes'))
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')))
-app.use('/productos', require('./routes/productoRoute'))
-
 app.use('/productos', productosRoutes)
+app.use('/pedidos', require('./routes/pedidoRoutes'))
 
 // Controlamos el error al no encontrar la ruta
 app.use((req, res) => {

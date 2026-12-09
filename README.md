@@ -1,12 +1,5 @@
 # Tienda en línea con panel de administración
 
-* **Integrantes:**
-    - Asael Abreu 
-    - Andrés Perez
-    - Jhan Carlos Bautista
-* **Materia:** Programación Web
-* **Sección:** 2026-C-3
-
 ## Descripción
 
 Diseñar y construir una tienda en línea con un backend en Node.js (API REST con MVC, MongoDB y JWT) y
@@ -60,3 +53,11 @@ proyecto-final/
     npm install
     npm run dev
     ```
+
+## Integrantes del proyecto
+
+- Andres Perez | Matrícula: `2025-2077`
+- Jhan Bautista | Matrícula: `2025-2084`
+- Asael Abreu | Matrícula: `2025-1982`
+
+**Sección:** 2026-C-3

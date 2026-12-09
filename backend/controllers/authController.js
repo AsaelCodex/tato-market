@@ -2,8 +2,8 @@ const jwt = require('jsonwebtoken')
 const Usuario = require('../models/Usuario')
 
 // Funcion auxiliar para general el JWT
-const generarToken = (id) => {
-    return jwt.sign({id}, process.env.JWT_SECRET, { // Obtenemos la clave para firmar y la expiracion del .env
+const generarToken = (id, rolUsuario) => {
+    return jwt.sign({id, rol: rolUsuario}, process.env.JWT_SECRET, { // Obtenemos la clave para firmar y la expiracion del .env
         expiresIn: process.env.JWT_EXPIRES_IN || '1hr'
     })
 }
@@ -53,8 +53,8 @@ const login = async (req, res) => {
 
         res.json({ // En caso de que si, retornamos todo menos password.
             mensaje: "Sesion iniciada correctamente.",
-            usuario: {id: usuario._id, nombre: usuario.nombre, email: usuario.email, rol: usuario.rol},
-            token: generarToken(usuario._id)
+            usuario: {id: usuario._id, nombre: usuario.nombre, email: usuario.email},
+            token: generarToken(usuario._id, usuario.rol)
         })
 
     } catch (error) {

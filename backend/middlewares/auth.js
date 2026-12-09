@@ -20,7 +20,7 @@ const verificarToken = async (req, res, next) => {
         // la clave secreta en el .env
         const payload = jwt.verify(token, process.env.JWT_SECRET);
 
-        // Guarda esos datos dentro de request para que tu controlador los pueda usar mas adelante.
+        // Guarda esos datos dentro de request para que el controlador los pueda usar mas adelante.
         req.usuario = payload;
 
         // Si no fallo nada, dejamos que express siga su curso.
@@ -35,10 +35,16 @@ const verificarToken = async (req, res, next) => {
     }
 }
 
-//const esAdmin = async (req, res, next) => {
+const esAdmin = async (req, res, next) => {
+    
+    if (req.usuario.rol !== 'admin') {
+        return res.status(403).json({ mensaje: 'Se requiere el rol admin para utilizar esta funcion.' });
+    }
 
-// }
+    next();
+}
 
 module.exports = {
-    verificarToken
+    verificarToken,
+    esAdmin
 }

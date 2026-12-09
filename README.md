@@ -1,10 +1,9 @@
-# Tienda en línea con panel de administración
+# Tato Market - Tienda en línea con panel de administración
 
 ## Descripción
 
-Diseñar y construir una tienda en línea con un backend en Node.js (API REST con MVC, MongoDB y JWT) y
-un frontend propio, donde los clientes puedan ver productos con su foto, armar un carrito y hacer
-pedidos, y un administrador pueda gestionar productos y pedidos desde un panel.
+Tienda en línea con un backend en Node.js y frontend, donde los clientes puedan ver productos con su foto, armar un carrito y hacer
+pedidos, y un administrador gestionando productos y pedidos desde un panel adicional.
 
 ## Stack Tecnológico
 
@@ -45,6 +44,7 @@ proyecto-final/
    ```
    cd backend
    npm install
+   npm start
    ```
 
 3. **Configurar e iniciar el Frontend**
@@ -60,4 +60,16 @@ proyecto-final/
 - Jhan Bautista | Matrícula: `2025-2084`
 - Asael Abreu | Matrícula: `2025-1982`
 
-**Sección:** 2026-C-3
+### Area encargada a cada integrante
+
+- Andres Perez:
+
+Desarrolló el flujo completo de la gestion de los usuarios (Desde el modelo hasta las rutas), script de iniciacion (el `seed.js`) y parte de las preparaciones iniciales.
+
+- Jhan Bautista:
+
+Desarrolló el flujo completo de productos y el gestor de las imagenes.
+
+- Asael Abreu:
+
+Desarrolló el flujo completo de pedidos y la implementacion inicial del frontend y la otra parte de las preparaciones iniciales.

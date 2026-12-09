@@ -9,9 +9,11 @@ const {
 
 const { verificarToken, esAdmin } = require('../middlewares/auth');
 
-router.post('/', verificarToken, crearPedido);
+// Rutas para clientes y admins
 router.get('/mis-pedidos', verificarToken, obtenerMisPedidos);
+router.post('/', verificarToken, crearPedido);
 
+// Rutas exclusivas para admins
 router.get('/', verificarToken, esAdmin, obtenerTodosLosPedidos);
 router.put('/:id/estado', verificarToken, esAdmin, actualizarEstadoPedido);
 

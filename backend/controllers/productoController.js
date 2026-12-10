@@ -81,7 +81,7 @@ const actualizarProducto = async (req, res) => {
         const productoActualizado = await Producto.findByIdAndUpdate(
             req.params.id,
             datosActualizar,
-            { new: true, runValidators: true }
+            { returnDocument: "after", runValidators: true }
         )
 
         if (!productoActualizado) {

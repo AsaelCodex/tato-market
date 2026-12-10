@@ -14,68 +14,101 @@ pedidos, y un administrador gestionando productos y pedidos desde un panel adici
 ## Estructura del Proyecto
 
 ```text
-proyecto-final/
+.
 ├── backend/
 │   ├── controllers/
 │   ├── middlewares/
 │   ├── models/
 │   ├── routes/
-│   ├── seed-images/
-│   ├── uploads/
+│   ├── uploads/seed-images/
+│   ├── .env.example
 │   ├── app.js
+│   ├── seed.js
 │   ├── package.json
 │   └── package-lock.json
 ├── frontend/
 │   ├── public/
 │   ├── src/
-│   └── index.html
+│   ├── index.html
 │   ├── package.json
 │   └── package-lock.json
 └── README.md
 ```
 
-## Instalación y Ejecución Local
+## Instalación y ejecución local
 
-Existen dos formas de obtener el proyecto:
+Necesitas una instancia de MongoDB en ejecución o una conexión a Atlas con permisos de escritura.
 
-- **Descargar el comprimido desde el repositorio:**
-   
-   Descomprimir en el directorio deseado, y dentro de ese mismo directorio abrir una ventana de la terminal (powershell o el que quieras).
-   Luego ejecuta:
+Clona el repositorio con `git clone https://github.com/AsaelCodex/tato-market.git` o descomprime el proyecto si lo recibiste en un archivo comprimido. En ambos casos, abre PowerShell en la carpeta que contiene directamente `README.md`, `backend/` y `frontend/`.
 
-   ```bash
-   cd tato-market
-    ```
+### Backend
 
-- **Clonar el repositorio:**
+```powershell
+Set-Location .\backend
+Copy-Item .env.example .env
+notepad .env
+```
 
-    Abre una terminal en la carpeta donde guardaras el proyecto.
-    Luego ejecuta:
+En una instalación existente, edita el `.env` que ya tienes al haber ejecutado los comando de arriba. Configura estas variables y guarda el archivo.
 
-   ```bash
-   git clone https://github.com/AsaelCodex/tato-market.git
-   cd tato-market
-    ```
+- `MONGODB_URI` debe apuntar a la base de datos que desees usar. Para MongoDB local en el puerto habitual, usa `mongodb://127.0.0.1:27017/tato_market`. En Atlas, usa la cadena de conexión de tu clúster con el nombre de la base indicado antes de los parámetros de la URI.
+- `PORT` puede quedar vacío para usar `3000`.
+- `JWT_SECRET` debe contener una clave larga, aleatoria y privada.
 
-1. **Configurar el Backend**
-   ```
-   cd backend
-   npm install
-   npm start
-   ```
+Mantén `backend/.env` fuera de Git y del ZIP. En la misma terminal, ejecuta estos comandos en orden. Espera a que la siembra termine antes de iniciar el servidor.
 
-2. **Configurar e iniciar el Frontend**
-    ```bash
-    cd frontend
-    npm install
-    npm run dev
-    ```
+```powershell
+npm install
+npm run seed
+npm run dev
+```
+
+**La siembra borra los productos, usuarios y pedidos de la base configurada y vuelve a cargar los datos de prueba.** El script verifica y conserva las seis fotos incluidas en `backend/uploads/seed-images/` y elimina de `backend/uploads/` las demás imágenes.
+
+### Frontend
+
+Abre otra terminal PowerShell en la carpeta que contiene el README.
+
+```powershell
+Set-Location .\frontend
+npm install
+npm run dev
+```
+
+Abre la URL que imprime Vite, `http://localhost:5173`. Deberías ver los seis productos de prueba con sus fotos.
+
+El proxy de Vite apunta por defecto a `http://localhost:3000`. Si cambias `PORT` en el backend, ajusta `BACKEND_PROXY_URL` en la terminal del frontend antes de iniciar o reiniciar Vite. Para `PORT=3001`, ejecuta lo siguiente desde `frontend/`.
+
+```powershell
+$env:BACKEND_PROXY_URL = 'http://localhost:3001'
+npm run dev
+```
 
 ## Datos de prueba
 
-Ejecuta `npm run seed` desde `backend` para reiniciar los productos, usuarios y pedidos de la base configurada en `MONGODB_URI`. El script restaura las imágenes de `backend/seed-images` en `backend/uploads/seed-images` y elimina las demás imágenes de `backend/uploads`.
+| Rol | Correo | Contraseña |
+| --- | --- | --- |
+| Administrador | `admin@tato.com` | `admin123` |
+| Cliente | `cliente@tato.com` | `cliente123` |
 
-Si una base existente ya tiene productos de prueba y quieres conservar sus datos, copia las imágenes de `backend/seed-images` a `backend/uploads/seed-images`.
+## Rutas de la API
+
+Las rutas protegidas requieren el encabezado `Authorization: Bearer <token>`. Las rutas de administrador también requieren el rol `admin`.
+
+| Método | Ruta | Acceso |
+| --- | --- | --- |
+| POST | `/auth/registro` | Público |
+| POST | `/auth/login` | Público |
+| GET | `/productos` | Público |
+| GET | `/productos/:id` | Público |
+| POST | `/productos` | Administrador |
+| PUT | `/productos/:id` | Administrador |
+| DELETE | `/productos/:id` | Administrador |
+| POST | `/pedidos` | Cliente o administrador autenticado |
+| GET | `/pedidos/mis-pedidos` | Cliente o administrador autenticado |
+| GET | `/pedidos` | Administrador |
+| PUT | `/pedidos/:id/estado` | Administrador |
+
 
 ## Integrantes del proyecto
 

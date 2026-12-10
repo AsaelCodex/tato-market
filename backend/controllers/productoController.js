@@ -102,7 +102,8 @@ const actualizarProducto = async (req, res) => {
 }
 
 const eliminarImagen = async (imagen) => {
-    const rutaLocal = /^(?:\.\/|\/)?uploads\/((?:seed-images\/)?[^/\\:<>"|?*\x00-\x1f]+)$/.exec(imagen)
+    // Las fotos dentro de seed-images se conservan para las próximas siembras.
+    const rutaLocal = /^(?:\.\/|\/)?uploads\/([^/\\:<>"|?*\x00-\x1f]+)$/.exec(imagen)
     if (!rutaLocal || /[. ]$/.test(rutaLocal[1])) return
 
     const rutaPublica = `uploads/${rutaLocal[1]}`

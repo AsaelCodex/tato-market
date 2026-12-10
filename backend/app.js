@@ -8,13 +8,13 @@ require('dotenv').config()
 const express = require('express')
 const app = express()
 const {conectarDB} = require('./config/db')
-const path = require('path')
+const directorioUploads = require('./config/uploads')
 const productosRoutes = require('./routes/productoRoute')
 
 // Implementaciones de las rutas
 app.use(express.json())
 app.use('/auth', require('./routes/authRoutes'))
-app.use('/uploads', express.static(path.join(__dirname, 'uploads')))
+app.use('/uploads', express.static(directorioUploads))
 app.use('/productos', productosRoutes)
 app.use('/pedidos', require('./routes/pedidoRoutes'))
 

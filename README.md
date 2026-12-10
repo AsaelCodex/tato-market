@@ -20,6 +20,7 @@ proyecto-final/
 │   ├── middlewares/
 │   ├── models/
 │   ├── routes/
+│   ├── seed-images/
 │   ├── uploads/
 │   ├── app.js
 │   ├── package.json
@@ -69,6 +70,12 @@ Existen dos formas de obtener el proyecto:
     npm install
     npm run dev
     ```
+
+## Datos de prueba
+
+Ejecuta `npm run seed` desde `backend` para reiniciar los productos, usuarios y pedidos de la base configurada en `MONGODB_URI`. El script restaura las imágenes de `backend/seed-images` en `backend/uploads/seed-images` y elimina las demás imágenes de `backend/uploads`.
+
+Si una base existente ya tiene productos de prueba y quieres conservar sus datos, copia las imágenes de `backend/seed-images` a `backend/uploads/seed-images`.
 
 ## Integrantes del proyecto
 

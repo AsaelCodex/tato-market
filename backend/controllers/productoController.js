@@ -1,3 +1,6 @@
+const fs = require('node:fs/promises')
+const path = require('node:path')
+const directorioUploads = require('../config/uploads')
 const Producto = require('../models/Producto')
 
 const obtenerProductos = async (req, res) => {
@@ -98,6 +101,26 @@ const actualizarProducto = async (req, res) => {
     }
 }
 
+const eliminarImagen = async (imagen) => {
+    const rutaLocal = /^(?:\.\/|\/)?uploads\/((?:seed-images\/)?[^/\\:<>"|?*\x00-\x1f]+)$/.exec(imagen)
+    if (!rutaLocal || /[. ]$/.test(rutaLocal[1])) return
+
+    const rutaPublica = `uploads/${rutaLocal[1]}`
+    const compartida = await Producto.exists({ imagen: { $in: [rutaPublica, `./${rutaPublica}`, `/${rutaPublica}`] } })
+    if (compartida) return
+
+    const archivo = path.join(directorioUploads, rutaLocal[1])
+    try {
+        const directorio = path.dirname(archivo)
+        const directorioReal = await fs.realpath(directorio)
+        if (path.relative(directorio, directorioReal) === '') {
+            await fs.unlink(archivo)
+        }
+    } catch (error) {
+        if (error.code !== 'ENOENT') throw error
+    }
+}
+
 const eliminarProducto = async (req, res) => {
     try {
         const { id } = req.params
@@ -105,6 +128,13 @@ const eliminarProducto = async (req, res) => {
 
         if (!producto) {
             return res.status(404).json({ mensaje: 'Producto no encontrado' })
+        }
+
+        try {
+            await eliminarImagen(producto.imagen)
+        } catch (error) {
+            console.error('Error al eliminar la imagen del producto:', error)
+            return res.status(500).json({ mensaje: 'Producto eliminado, pero no se pudo eliminar su imagen' })
         }
 
         res.status(200).json({ mensaje: 'Producto eliminado' })

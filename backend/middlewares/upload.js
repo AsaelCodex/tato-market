@@ -1,10 +1,9 @@
 const multer = require('multer')
 const path = require('path')
+const directorioUploads = require('../config/uploads')
 
 const storage = multer.diskStorage({
-    destination: (req, file, cb) => {
-        cb(null, 'uploads/')
-    },
+    destination: directorioUploads,
     filename: (req, file, cb) => {
         const nombreUnico = `${Date.now()}-${file.originalname.replace(/\s+/g, '-')}`
         cb(null, nombreUnico)

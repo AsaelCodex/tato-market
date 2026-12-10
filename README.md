@@ -78,7 +78,7 @@ Existen dos formas de obtener el proyecto:
 
 ### Responsabilidades y aportes por integrante
 
-- **Andrés Pérez** implementó el módulo de usuarios, desde el modelo hasta las rutas y los controladores de registro e inicio de sesión. Incorporó la autenticación con JWT y la autorización por roles de cliente y administrador. También configuró la conexión a MongoDB, creó el script `seed.js` para cargar usuarios y productos de prueba y añadió las imágenes de ejemplo del catálogo. Conectó dicha parte con el frontend.
+- **Andres Perez** implementó el módulo de usuarios, desde el modelo hasta las rutas y los controladores de registro e inicio de sesión. Incorporó la autenticación con JWT y la autorización por roles de cliente y administrador. También configuró la conexión a MongoDB, creó el script `seed.js` para cargar usuarios y productos de prueba y añadió las imágenes de ejemplo del catálogo. Conectó dicha parte con el frontend.
 
 - **Jhan Bautista** implementó el módulo de productos, incluidos el modelo, el controlador y las rutas para consultar, crear, editar y eliminar productos. Integró esas rutas con la aplicación Express y configuró Multer para gestionar la carga de imágenes del catálogo.
 

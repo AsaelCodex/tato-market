@@ -35,19 +35,35 @@ proyecto-final/
 
 ## Instalación y Ejecución Local
 
-1. **Clonar el repositorio:**
+Existen dos formas de obtener el proyecto:
+
+- **Descargar el comprimido desde el repositorio:**
+   
+   Descomprimir en el directorio deseado, y dentro de ese mismo directorio abrir una ventana de la terminal (powershell o el que quieras).
+   Luego ejecuta:
+
    ```bash
-   git clone https://github.com/AsaelCodex/tienda-en-linea-AAJ.git
-   cd tienda-en-linea-AAJ
+   cd tato-market
     ```
-2. **Configurar el Backend**
+
+- **Clonar el repositorio:**
+
+    Abre una terminal en la carpeta donde guardaras el proyecto.
+    Luego ejecuta:
+
+   ```bash
+   git clone https://github.com/AsaelCodex/tato-market.git
+   cd tato-market
+    ```
+
+1. **Configurar el Backend**
    ```
    cd backend
    npm install
    npm start
    ```
 
-3. **Configurar e iniciar el Frontend**
+2. **Configurar e iniciar el Frontend**
     ```bash
     cd frontend
     npm install
@@ -60,16 +76,10 @@ proyecto-final/
 - Jhan Bautista | Matrícula: `2025-2084`
 - Asael Abreu | Matrícula: `2025-1982`
 
-### Area encargada a cada integrante
+### Responsabilidades y aportes por integrante
 
-- Andres Perez:
+- **Andrés Pérez** implementó el módulo de usuarios, desde el modelo hasta las rutas y los controladores de registro e inicio de sesión. Incorporó la autenticación con JWT y la autorización por roles de cliente y administrador. También configuró la conexión a MongoDB, creó el script `seed.js` para cargar usuarios y productos de prueba y añadió las imágenes de ejemplo del catálogo. Conectó dicha parte con el frontend.
 
-Desarrolló el flujo completo de la gestion de los usuarios (Desde el modelo hasta las rutas), script de iniciacion (el `seed.js`) y parte de las preparaciones iniciales.
+- **Jhan Bautista** implementó el módulo de productos, incluidos el modelo, el controlador y las rutas para consultar, crear, editar y eliminar productos. Integró esas rutas con la aplicación Express y configuró Multer para gestionar la carga de imágenes del catálogo.
 
-- Jhan Bautista:
-
-Desarrolló el flujo completo de productos y el gestor de las imagenes.
-
-- Asael Abreu:
-
-Desarrolló el flujo completo de pedidos y la implementacion inicial del frontend y la otra parte de las preparaciones iniciales.
+- **Asael Abreu** preparó la estructura MVC inicial del backend e implementó el módulo de pedidos, incluidos el modelo, el controlador y las rutas para crear pedidos, consultar el historial del cliente y actualizar estados desde el panel administrativo. También desarrolló parte del frontend con React y Vite, adaptó la interfaz a la identidad de Tato Market y conectó la autenticación, el catálogo, el carrito y el panel administrativo con la API.

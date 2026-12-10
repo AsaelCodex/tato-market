@@ -96,7 +96,7 @@ const actualizarEstadoPedido = async (req, res) => {
     const pedidoActualizado = await Pedido.findByIdAndUpdate(
       id,
       { estado },
-      { new: true, runValidators: true }
+      { returnDocument: "after", runValidators: true }
     );
 
     if (!pedidoActualizado) {

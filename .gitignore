@@ -38,5 +38,13 @@ node_modules/
 # Environment variables
 .env
 
-# Imágenes generadas y subidas en ejecución
-/backend/uploads/
+# Imágenes subidas durante el uso de la aplicación
+/backend/uploads/*
+!/backend/uploads/seed-images/
+/backend/uploads/seed-images/*
+!/backend/uploads/seed-images/audifonos-bluetooth.jpg
+!/backend/uploads/seed-images/bocina-portatil.jpg
+!/backend/uploads/seed-images/memoria-usb-64gb.jpg
+!/backend/uploads/seed-images/mouse.jpg
+!/backend/uploads/seed-images/teclado-mecanico.jpg
+!/backend/uploads/seed-images/webcam-full-hd.jpg

@@ -23,11 +23,15 @@ app.use((req, res) => {
     res.status(404).json({mensaje: "La ruta que intentaste utilizar no existe."})
 })
 
-// Orquestamos la conexion a la base de datos
-conectarDB().then(() => {
+const puerto = Number(process.env.PORT || 3000)
 
-    app.listen(3000, () => {
-        console.log('Servidor corriendo en http://localhost:3000')
+conectarDB()
+    .then(() => {
+        app.listen(puerto, () => {
+            console.log(`Servidor corriendo en http://localhost:${puerto}`)
+        })
     })
-    
-})
+    .catch((error) => {
+        console.error('No se pudo conectar a MongoDB:', error.message)
+        process.exitCode = 1
+    })

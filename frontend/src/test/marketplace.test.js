@@ -23,6 +23,13 @@ describe("Tato Market", () => {
     expect(hogar).toEqual([]);
   });
 
+  it("muestra hasta dos decimales en el precio y en el subtotal del carrito", () => {
+    const catalog = [{ id: "oferta", price: 44.55 }, { id: "otro", price: 850 }];
+    expect(formatPrice(catalog[0].price)).toBe("RD$44.55");
+    expect(formatPrice(getCartSubtotal({ oferta: 1, otro: 1 }, catalog))).toBe("RD$894.55");
+    expect(formatPrice(getCartSubtotal({ oferta: 2 }, catalog))).toBe("RD$89.1");
+  });
+
   it("agrega un producto y aumenta su cantidad si ya estaba en el carrito", () => {
     const once = cartReducer({}, { type: "add", productId: "mouse-inalambrico" });
     const twice = cartReducer(once, { type: "add", productId: "mouse-inalambrico" });

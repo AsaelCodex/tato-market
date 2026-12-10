@@ -1,11 +1,15 @@
 import { products } from "@/data/products";
+
 export const CART_STORAGE_KEY = "mercado-nexo-carrito-v1";
+const dop = new Intl.NumberFormat("es-DO", {
+  style: "currency",
+  currency: "DOP",
+  minimumFractionDigits: 0,
+  maximumFractionDigits: 2,
+});
+
 export function formatPrice(value) {
-  return new Intl.NumberFormat("es-DO", {
-    style: "currency",
-    currency: "DOP",
-    maximumFractionDigits: 0,
-  }).format(value);
+  return dop.format(value);
 }
 function normalizeSearch(value) {
   return value

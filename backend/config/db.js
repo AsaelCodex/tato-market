@@ -2,14 +2,12 @@ const mongoose = require('mongoose')
 
 const conectarDB = async () => {
 
-    try {
-        mongoose.connect(process.env.MONGODB_URI)
-        console.log("Conexion con MongoDB exitosa.")
-
-    } catch (error) {
-        console.error("La conexion con MongoDB a fallado. \n", error.message)
-        process.exit(1)
+    if (!process.env.MONGODB_URI) {
+        throw new Error('Configura MONGODB_URI en backend/.env.')
     }
+
+    await mongoose.connect(process.env.MONGODB_URI)
+    console.log('Conexión con MongoDB exitosa.')
 }
 
 module.exports = {

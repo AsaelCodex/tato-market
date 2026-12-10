@@ -4,7 +4,7 @@ import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 
-const BACKEND_URL = "http://localhost:3000";
+const BACKEND_URL = process.env.BACKEND_PROXY_URL || "http://localhost:3000";
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],

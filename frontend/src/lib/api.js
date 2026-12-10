@@ -59,7 +59,7 @@ async function apiFetch(path, options = {}) {
     });
   } catch {
     throw new ApiError(
-      "No se pudo conectar con el servidor. Verifica que el backend esté corriendo en http://localhost:3000.",
+      "No se pudo conectar con el servidor. Verifica que el backend esté en ejecución y revisa la configuración de conexión.",
       0,
     );
   }

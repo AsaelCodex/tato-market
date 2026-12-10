@@ -1,6 +1,5 @@
 require('dotenv').config()
 const fs = require('node:fs/promises')
-const { COPYFILE_EXCL } = require('node:fs').constants
 const path = require('node:path')
 const mongoose = require('mongoose')
 const directorioUploads = require('./config/uploads')
@@ -8,8 +7,7 @@ const Producto = require('./models/Producto')
 const Usuario = require('./models/Usuario')
 const Pedido = require('./models/Pedido')
 
-const origenImagenes = path.join(__dirname, 'seed-images')
-const destinoImagenes = path.join(directorioUploads, 'seed-images')
+const directorioImagenesSeed = path.join(directorioUploads, 'seed-images')
 
 const productos = [ // Bloque de creacion de los productos
     {
@@ -61,43 +59,35 @@ const productos = [ // Bloque de creacion de los productos
     }
 ]
 
-const restaurarImagenes = async () => {
-    const archivos = await fs.readdir(origenImagenes, { withFileTypes: true })
-    const nombres = new Set(archivos.filter(archivo => archivo.isFile()).map(archivo => archivo.name))
+const imagenesSeed = new Set(productos.map(producto => path.join(__dirname, producto.imagen)))
 
-    for (const producto of productos) {
-        if (!nombres.has(path.basename(producto.imagen))) {
-            throw new Error(`Falta la imagen de prueba ${producto.imagen}`)
-        }
-    }
-
-    for (const directorio of [directorioUploads, destinoImagenes]) {
-        await fs.mkdir(directorio, { recursive: true })
+const verificarImagenesSeed = async () => {
+    for (const directorio of [directorioUploads, directorioImagenesSeed]) {
         if (path.relative(directorio, await fs.realpath(directorio)) !== '') {
             throw new Error(`El directorio de imágenes no puede ser un enlace: ${directorio}`)
         }
     }
 
-    for (const nombre of nombres) {
-        const destino = path.join(destinoImagenes, nombre)
-        await fs.rm(destino, { force: true })
-        await fs.copyFile(path.join(origenImagenes, nombre), destino, COPYFILE_EXCL)
+    const archivos = await fs.readdir(directorioImagenesSeed, { withFileTypes: true })
+    for (const imagen of imagenesSeed) {
+        const nombre = path.basename(imagen)
+        if (!archivos.some(archivo => archivo.name === nombre && archivo.isFile())) {
+            throw new Error(`Falta la imagen de prueba ${nombre}`)
+        }
     }
-
-    return nombres
 }
 
-const limpiarImagenes = async (directorio, nombres) => {
+const limpiarImagenes = async (directorio) => {
     const archivos = await fs.readdir(directorio, { withFileTypes: true })
 
     for (const archivo of archivos) {
         const ruta = path.join(directorio, archivo.name)
         if (archivo.isDirectory()) {
-            await limpiarImagenes(ruta, nombres)
+            await limpiarImagenes(ruta)
             continue
         }
 
-        if (directorio === destinoImagenes && nombres.has(archivo.name)) continue
+        if (imagenesSeed.has(ruta)) continue
 
         const extension = path.extname(archivo.name)
         const esImagen = /jpeg|jpg|png|webp|^\.(avif|bmp|gif|heic|heif|ico|svg|tiff?)$/i.test(extension)
@@ -109,8 +99,8 @@ const limpiarImagenes = async (directorio, nombres) => {
 
 const sembrar = async () => {
     try {
+        await verificarImagenesSeed()
         await mongoose.connect(process.env.MONGODB_URI)
-        const imagenesSeed = await restaurarImagenes()
         
         // Bloque de eliminacion
         await Producto.deleteMany({})
@@ -133,7 +123,7 @@ const sembrar = async () => {
             rol: 'cliente'
         })
 
-        await limpiarImagenes(directorioUploads, imagenesSeed)
+        await limpiarImagenes(directorioUploads)
         console.log('Datos de prueba creados')
     } catch (error) {
 

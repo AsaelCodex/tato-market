@@ -1,12 +1,14 @@
 const mongoose = require('mongoose')
 
 const conectarDB = async () => {
-
-    if (!process.env.MONGODB_URI) {
+    const { MONGODB_URI: uri, MONGODB_USERNAME: user, MONGODB_PASSWORD: pass } = process.env
+    if (!uri) {
         throw new Error('Configura MONGODB_URI en backend/.env.')
     }
 
-    await mongoose.connect(process.env.MONGODB_URI)
+    const uriIncluyeUsuario = /^mongodb(?:\+srv)?:\/\/[^/?#]+@/.test(uri)
+    const opciones = user && pass && !uriIncluyeUsuario ? { user, pass } : {}
+    await mongoose.connect(uri, opciones)
     console.log('Conexión con MongoDB exitosa.')
 }
 

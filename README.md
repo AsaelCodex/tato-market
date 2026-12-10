@@ -37,7 +37,7 @@ pedidos, y un administrador gestionando productos y pedidos desde un panel adici
 
 ## Instalación y ejecución local
 
-La instalación se verificó con **Node.js v24.22.1** y **npm 12.1.0**. Necesitas una instancia de MongoDB en ejecución o una conexión a Atlas con permisos de escritura sobre una base de pruebas.
+Necesitas una instancia de MongoDB en ejecución o una conexión a Atlas con permisos de escritura.
 
 Clona el repositorio con `git clone https://github.com/AsaelCodex/tato-market.git` o descomprime el proyecto si lo recibiste en un archivo comprimido. En ambos casos, abre PowerShell en la carpeta que contiene directamente `README.md`, `backend/` y `frontend/`.
 
@@ -49,11 +49,11 @@ Copy-Item .env.example .env
 notepad .env
 ```
 
-En una instalación existente, edita el `.env` que ya tienes. Configura estas variables y guarda el archivo.
+En una instalación existente, edita el `.env` que ya tienes al haber ejecutado los comando de arriba. Configura estas variables y guarda el archivo.
 
-- `MONGODB_URI` debe apuntar a una base exclusiva de pruebas. Para MongoDB local en el puerto habitual, usa `mongodb://127.0.0.1:27017/tato_market_pruebas`. En Atlas, usa la cadena de conexión de tu clúster con el nombre de la base indicado antes de los parámetros de la URI.
+- `MONGODB_URI` debe apuntar a la base de datos que desees usar. Para MongoDB local en el puerto habitual, usa `mongodb://127.0.0.1:27017/tato_market`. En Atlas, usa la cadena de conexión de tu clúster con el nombre de la base indicado antes de los parámetros de la URI.
 - `PORT` puede quedar vacío para usar `3000`.
-- `JWT_SECRET` debe contener una clave larga, aleatoria y privada. Puedes generar una desde PowerShell con `node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"`.
+- `JWT_SECRET` debe contener una clave larga, aleatoria y privada.
 
 Mantén `backend/.env` fuera de Git y del ZIP. En la misma terminal, ejecuta estos comandos en orden. Espera a que la siembra termine antes de iniciar el servidor.
 
@@ -75,7 +75,7 @@ npm install
 npm run dev
 ```
 
-Abre la URL que imprime Vite, normalmente `http://localhost:5173`. Deberías ver los seis productos de prueba con sus fotos.
+Abre la URL que imprime Vite, `http://localhost:5173`. Deberías ver los seis productos de prueba con sus fotos.
 
 El proxy de Vite apunta por defecto a `http://localhost:3000`. Si cambias `PORT` en el backend, ajusta `BACKEND_PROXY_URL` en la terminal del frontend antes de iniciar o reiniciar Vite. Para `PORT=3001`, ejecuta lo siguiente desde `frontend/`.
 

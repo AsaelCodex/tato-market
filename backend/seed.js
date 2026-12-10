@@ -2,6 +2,7 @@ require('dotenv').config()
 const fs = require('node:fs/promises')
 const path = require('node:path')
 const mongoose = require('mongoose')
+const { conectarDB } = require('./config/db')
 const directorioUploads = require('./config/uploads')
 const Producto = require('./models/Producto')
 const Usuario = require('./models/Usuario')
@@ -100,7 +101,7 @@ const limpiarImagenes = async (directorio) => {
 const sembrar = async () => {
     try {
         await verificarImagenesSeed()
-        await mongoose.connect(process.env.MONGODB_URI)
+        await conectarDB()
         
         // Bloque de eliminacion
         await Producto.deleteMany({})

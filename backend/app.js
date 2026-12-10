@@ -6,12 +6,14 @@ require('dotenv').config()
 
 // Importaciones
 const express = require('express')
+const cors = require('cors')
 const app = express()
 const {conectarDB} = require('./config/db')
 const directorioUploads = require('./config/uploads')
 const productosRoutes = require('./routes/productoRoute')
 
 // Implementaciones de las rutas
+app.use(cors({ origin: process.env.FRONTEND_URL || 'http://localhost:5173' }))
 app.use(express.json())
 app.use('/auth', require('./routes/authRoutes'))
 app.use('/uploads', express.static(directorioUploads))

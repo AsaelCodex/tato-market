@@ -47,7 +47,7 @@ const productos = [ // Bloque de creacion de los productos
     },
     {
         nombre: 'Memoria USB de 64 GB',
-        descripcion: 'Memoria USB 3.0 con carcasa metálica',
+        descripcion: 'Memoria USB 3.2 con carcasa de plastico.',
         precio: 650,
         categoria: 'almacenamiento',
         stock: 25,

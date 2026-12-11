@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import { authApi, decodeJwtRole } from "@/lib/api";
-const AUTH_STORAGE_KEY = "mercado-nexo-auth-v1";
+const AUTH_STORAGE_KEY = "tato-market-auth-v1";
 const AuthContext = createContext(null);
 function readStoredAuth() {
   try {

@@ -1,6 +1,6 @@
 import { products } from "@/data/products";
 
-export const CART_STORAGE_KEY = "mercado-nexo-carrito-v1";
+export const CART_STORAGE_KEY = "tato-market-carrito-v1";
 const dop = new Intl.NumberFormat("es-DO", {
   style: "currency",
   currency: "DOP",

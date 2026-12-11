@@ -75,14 +75,16 @@ npm install
 npm run dev
 ```
 
-Abre la URL que imprime Vite, `http://localhost:5173`. Deberías ver los seis productos de prueba con sus fotos.
+Abre la URL que imprime Vite, normalmente `http://localhost:5173`. Deberías ver los seis productos de prueba con sus fotos.
 
-El proxy de Vite apunta por defecto a `http://localhost:3000`. Si cambias `PORT` en el backend, ajusta `BACKEND_PROXY_URL` en la terminal del frontend antes de iniciar o reiniciar Vite. Para `PORT=3001`, ejecuta lo siguiente desde `frontend/`.
+El frontend se conecta directamente a la API en `http://localhost:3000` por defecto. Si cambias `PORT` en `backend/.env`, define `VITE_API_URL` en la terminal del frontend antes de iniciarlo. Por ejemplo, si el backend usa el puerto `3001`, ejecuta estos comandos desde `frontend/`.
 
 ```powershell
-$env:BACKEND_PROXY_URL = 'http://localhost:3001'
+$env:VITE_API_URL = 'http://localhost:3001'
 npm run dev
 ```
+
+El backend permite por CORS el origen `http://localhost:5173`. Si el frontend se abre en otro origen, como `http://localhost:5174`, configura `FRONTEND_URL` con ese origen en `backend/.env` y reinicia el backend.
 
 ## Datos de prueba
 

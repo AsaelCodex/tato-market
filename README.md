@@ -114,9 +114,9 @@ Las rutas protegidas requieren el encabezado `Authorization: Bearer <token>`. La
 
 ## Integrantes del proyecto
 
-- Andres Perez | Matrícula: `2025-2077`
-- Jhan Bautista | Matrícula: `2025-2084`
-- Asael Abreu | Matrícula: `2025-1982`
+- Andres Perez
+- Jhan Bautista
+- Asael Abreu
 
 ### Responsabilidades y aportes por integrante
 
